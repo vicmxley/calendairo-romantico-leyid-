@@ -1,0 +1,531 @@
+
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Leydi ❤️</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: Georgia, serif;
+
+  color: white;
+
+  text-align: center;
+
+  background: linear-gradient(180deg, #071d20, #124b38, #791d2b);
+
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+}
+
+header {
+
+  padding: 45px 15px 20px;
+
+}
+
+h1 {
+
+  color: #ffe7a1;
+
+  font-size: clamp(30px, 8vw, 48px);
+
+  text-shadow: 0 0 15px #ffcc66;
+
+}
+
+.subtitle {
+
+  font-size: 18px;
+
+  line-height: 1.6;
+
+}
+
+.decoration {
+
+  font-size: 30px;
+
+  margin: 15px;
+
+}
+
+.music {
+
+  background: #f5c65d;
+
+  color: #54202a;
+
+  border: none;
+
+  padding: 13px 22px;
+
+  border-radius: 25px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  margin: 15px;
+
+}
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px;
+
+  max-width: 650px;
+
+  margin: 25px auto;
+
+  padding: 15px;
+
+}
+
+.gift {
+
+  min-height: 100px;
+
+  border: 2px solid #f8d77b;
+
+  border-radius: 15px;
+
+  background: linear-gradient(145deg, #bd263c, #74182a);
+
+  color: white;
+
+  font-size: 27px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px #0005;
+
+  transition: transform .2s;
+
+}
+
+.gift:hover {
+
+  transform: scale(1.06);
+
+}
+
+.gift small {
+
+  display: block;
+
+  font-size: 13px;
+
+  margin-top: 7px;
+
+}
+
+.modal {
+
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  background: #000b;
+
+  z-index: 10;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+}
+
+.modal-content {
+
+  background: linear-gradient(160deg, #fff0d0, #f8c8c8);
+
+  color: #69202c;
+
+  border: 4px solid #e6b94d;
+
+  border-radius: 22px;
+
+  padding: 28px 20px;
+
+  max-width: 420px;
+
+  width: 100%;
+
+  animation: aparecer .4s ease;
+
+}
+
+.modal-content h2 {
+
+  color: #a51e35;
+
+}
+
+.modal-content p {
+
+  font-size: 18px;
+
+  line-height: 1.7;
+
+  white-space: pre-line;
+
+}
+
+.close {
+
+  background: #9c2035;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 25px;
+
+  border-radius: 20px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+}
+
+footer {
+
+  padding: 35px 15px;
+
+  line-height: 1.8;
+
+  color: #ffe7a1;
+
+}
+
+.snow {
+
+  position: fixed;
+
+  top: -10px;
+
+  color: white;
+
+  pointer-events: none;
+
+  z-index: 2;
+
+  animation: caer linear infinite;
+
+}
+
+@keyframes caer {
+
+  to {
+
+    transform: translateY(110vh);
+
+  }
+
+}
+
+@keyframes aparecer {
+
+  from { transform: scale(.7); opacity: 0; }
+
+  to { transform: scale(1); opacity: 1; }
+
+}
+
+@media (max-width: 450px) {
+
+  .grid {
+
+    grid-template-columns: repeat(3, 1fr);
+
+  }
+
+  .gift {
+
+    min-height: 90px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="decoration">🎄 🎅🏻 🎄</div>
+
+  <h1>Para mi niña hermosa ❤️</h1>
+
+  <p class="subtitle">
+
+    Mi querida Leydi Samara,<br>
+
+    preparé algo muy especial para ti.<br>
+
+    24 días, 24 sorpresas y un amor enorme.
+
+  </p>
+
+  <button class="music" onclick="toggleMusic()" id="musicButton">
+
+    🎵 Activar música
+
+  </button>
+
+  <p>✨ Abre un regalo cada día ✨</p>
+
+</header>
+
+<div class="grid" id="calendar"></div>
+
+<div class="modal" id="modal">
+
+  <div class="modal-content">
+
+    <div style="font-size:40px">🎁❤️</div>
+
+    <h2 id="title"></h2>
+
+    <p id="message"></p>
+
+    <button class="close" onclick="closeGift()">Cerrar ❤️</button>
+
+  </div>
+
+</div>
+
+<footer>
+
+  Hecho con muchísimo amor para Leydi.<br>
+
+  De alguien que te quiere hacer feliz. ❤️<br>
+
+  🎄 Navidad 2026 🎄
+
+</footer>
+
+<script>
+
+const surprises = [
+
+  ["Día 1: Una flor 🌹", "Si pudiera regalarte una flor por cada pensamiento bonito que tengo de ti, tendría que regalarte un jardín entero. Eres muy especial para mí."],
+
+  ["Día 2: Mi princesa 👑", "Quiero recordarte que eres una niña maravillosa. Nunca dudes de lo importante que eres y de lo mucho que vales."],
+
+  ["Día 3: Un poema 💌", "Eres como una estrella en una noche de invierno, como una luz que hace bonito hasta el día más gris. Eres mi pensamiento favorito."],
+
+  ["Día 4: Un abrazo 🧸", "Hoy te regalo un abrazo enorme, de esos que hacen sentir tranquilidad y que parecen detener el tiempo."],
+
+  ["Día 5: Una promesa ❤️", "Prometo seguir cuidando nuestro cariño, escucharte y demostrarte con hechos lo importante que eres para mí."],
+
+  ["Día 6: Una canción 🎶", "Esta música es para acompañar un pensamiento: qué bonito es tener a alguien tan especial en mi vida."],
+
+  ["Día 7: Una sonrisa 😊", "Tu sonrisa es una de esas pequeñas cosas que pueden cambiar por completo mi día. Nunca dejes de sonreír."],
+
+  ["Día 8: Mi muñequita 🎀", "Eres como una muñequita de cuento, hermosa y especial, pero lo que más admiro de ti es todo lo bonito que llevas dentro."],
+
+  ["Día 9: Un recuerdo 📸", "Quiero guardar muchos momentos contigo, desde los más sencillos hasta los más especiales. Lo bonito es compartirlos contigo."],
+
+  ["Día 10: Una carta 💗", "Leydi, gracias por formar parte de mi vida. No necesito una fecha especial para recordarte que eres alguien muy importante para mí."],
+
+  ["Día 11: Un deseo ⭐", "Mi deseo es que nunca te falten motivos para sonreír, personas que te quieran y sueños que te emocionen."],
+
+  ["Día 12: Un beso 😘", "Te mando un besito lleno de cariño y un recordatorio de que hoy también hay alguien pensando en ti."],
+
+  ["Día 13: Una aventura 🌎", "Quiero vivir nuevas experiencias contigo, conocer lugares, reírnos de tonterías y crear recuerdos inolvidables."],
+
+  ["Día 14: Una estrella 🌟", "Si el cielo tuviera que elegir su estrella más bonita, yo seguiría eligiéndote a ti."],
+
+  ["Día 15: Gracias 🥹", "Gracias por tus palabras, tus detalles, tus sonrisas y por cada momento que compartimos. Los valoro muchísimo."],
+
+  ["Día 16: Un poema de amor 💐", "No eres solamente una página bonita de mi historia; eres una de esas historias que quiero seguir escribiendo con cariño."],
+
+  ["Día 17: Un deseo navideño 🎄", "Deseo que esta Navidad esté llena de alegría, paz, abrazos y momentos hermosos para ti y tu familia."],
+
+  ["Día 18: Mi compañera 👫", "Quiero que seamos un equipo, que podamos hablar de todo, apoyarnos y aprender juntos cada día."],
+
+  ["Día 19: Un tesoro 💎", "Hay regalos que se envuelven en papel y otros que llegan a la vida. Para mí, conocerte ha sido uno de los regalos más bonitos."],
+
+  ["Día 20: Una sorpresa 🎁", "¡Sorpresa! Hoy tienes derecho a pedirme una carta, un poema o un mensajito especialmente escrito para ti."],
+
+  ["Día 21: Mi deseo para ti 🦌", "Que nunca pierdas esa forma tan tuya de ser. Sigue persiguiendo tus sueños y creyendo en todo lo bonito que puedes lograr."],
+
+  ["Día 22: Un corazón ❤️", "Mi cariño por ti no depende de regalos ni de fechas. Quiero demostrarte que los pequeños detalles también pueden significar muchísimo."],
+
+  ["Día 23: Casi Navidad 🎅🏻", "Ya casi llega Navidad y quiero agradecerte por cada instante compartido. Espero que vengan muchos momentos bonitos."],
+
+  ["Día 24: Mi regalo favorito 🎄❤️", "Mi querida Leydi, llegaste al último regalo de este calendario. Quería darte 24 pequeños detalles para recordarte lo especial que eres. No hay regalo que pueda expresar por completo lo mucho que te quiero. Feliz Navidad, mi niña hermosa. Con mucho cariño, Victor. ❤️"]
+
+];
+
+const calendar = document.getElementById("calendar");
+
+surprises.forEach((surprise, index) => {
+
+  const button = document.createElement("button");
+
+  button.className = "gift";
+
+  button.innerHTML = "🎁<small>Día " + (index + 1) + "</small>";
+
+  button.onclick = () => openGift(index);
+
+  calendar.appendChild(button);
+
+});
+
+function openGift(index) {
+
+  document.getElementById("title").textContent = surprises[index][0];
+
+  document.getElementById("message").textContent = surprises[index][1];
+
+  document.getElementById("modal").style.display = "flex";
+
+}
+
+function closeGift() {
+
+  document.getElementById("modal").style.display = "none";
+
+}
+
+// Nieve animada
+
+for (let i = 0; i < 35; i++) {
+
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+
+  snow.textContent = "❄";
+
+  snow.style.left = Math.random() * 100 + "vw";
+
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+  snow.style.animationDelay = Math.random() * 8 + "s";
+
+  snow.style.fontSize = (10 + Math.random() * 15) + "px";
+
+  document.body.appendChild(snow);
+
+}
+
+// Melodía navideña original
+
+let audioContext;
+
+let musicTimer;
+
+let noteIndex = 0;
+
+let playing = false;
+
+const melody = [
+
+  523, 659, 784, 659, 587, 698, 784, 880,
+
+  784, 698, 659, 587, 523, 587, 659, 523
+
+];
+
+function playNote() {
+
+  if (!playing) return;
+
+  const oscillator = audioContext.createOscillator();
+
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+
+  oscillator.frequency.value = melody[noteIndex % melody.length];
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+
+  gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.03);
+
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.35);
+
+  oscillator.connect(gain);
+
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+
+  oscillator.stop(audioContext.currentTime + 0.4);
+
+  noteIndex++;
+
+}
+
+function toggleMusic() {
+
+  const button = document.getElementById("musicButton");
+
+  if (!playing) {
+
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+
+    audioContext.resume();
+
+    playing = true;
+
+    playNote();
+
+    musicTimer = setInterval(playNote, 450);
+
+    button.textContent = "⏸ Pausar música";
+
+  } else {
+
+    playing = false;
+
+    clearInterval(musicTimer);
+
+    button.textContent = "🎵 Activar música";
+
+  }
+
+}
+
+</script>
+
+</body>
+
+</html>
